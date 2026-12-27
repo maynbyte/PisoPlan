@@ -1,6 +1,6 @@
 # PisoPlan 1.0
 
-A personal, offline Android expense tracker for Philippine pesos. It runs on Android 8.0 or newer with a current Android System WebView. The APK contains a bundled HTML/CSS/JavaScript interface and a Java Android activity, local storage, and reminder receiver. No Internet permission or external JavaScript dependencies are used.
+A personal, offline Android expense tracker. It runs on Android 8.0 or newer with a current Android System WebView. The APK contains a bundled HTML/CSS/JavaScript interface and a Java Android activity, local storage, and reminder receiver. No Internet permission or external JavaScript dependencies are used.
 
 ## First use
 
