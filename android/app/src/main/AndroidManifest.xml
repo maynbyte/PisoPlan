@@ -1,9 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ph.pisoplan.app" android:versionCode="1" android:versionName="1.0">
- <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
  <application android:label="PisoPlan" android:icon="@mipmap/launcher" android:theme="@style/App" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="false">
-  <activity android:name=".MainActivity" android:launchMode="singleTop" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize">
+  <activity android:name=".MainActivity" android:launchMode="singleTop" android:exported="true" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:windowSoftInputMode="adjustResize">
    <intent-filter>
     <action android:name="android.intent.action.MAIN"/>
     <category android:name="android.intent.category.LAUNCHER"/>
@@ -17,5 +16,6 @@
     <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
    </intent-filter>
   </receiver>
+  <meta-data android:name="flutterEmbedding" android:value="2"/>
  </application>
 </manifest>

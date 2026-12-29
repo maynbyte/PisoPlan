@@ -29,9 +29,10 @@ public final class Reminder extends BroadcastReceiver {
     // inexact alarm is delayed cannot silently skip this month's reminder.
     static synchronized boolean refresh(Context c,String updated,boolean reset) {
         SharedPreferences p=prefs(c);
-        String raw=updated!=null ? updated : p.getString("data","");
-        if (raw.isEmpty()) return true;
         try {
+            String raw=updated!=null ? updated : LedgerStore.read(c);
+            if (raw==null) raw=LedgerStore.legacy(c);
+            if (raw==null || raw.isEmpty()) return true;
             NotificationManager nm=c.getSystemService(NotificationManager.class);
             nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Monthly budgets",NotificationManager.IMPORTANCE_DEFAULT));
             JSONArray cats=new JSONObject(raw).getJSONArray("cats");
@@ -73,12 +74,17 @@ public final class Reminder extends BroadcastReceiver {
             if (earliest==Long.MAX_VALUE) am.cancel(pi);
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,earliest,pi);
             SharedPreferences.Editor edit=p.edit().putString("next",after.toString());
-            if (updated!=null) edit.putString("data",updated);
             return edit.commit();
         } catch(Exception e) { return false; }
     }
     public void onReceive(Context c,Intent i) {
         String a=i.getAction();
-        refresh(c,null,Intent.ACTION_TIMEZONE_CHANGED.equals(a)||Intent.ACTION_TIME_CHANGED.equals(a));
+        PendingResult pending=goAsync();
+        LedgerStore.worker.execute(() -> {
+            try {
+                refresh(c.getApplicationContext(),null,
+                    Intent.ACTION_TIMEZONE_CHANGED.equals(a)||Intent.ACTION_TIME_CHANGED.equals(a));
+            } finally { pending.finish(); }
+        });
     }
 }
